@@ -1,5 +1,6 @@
 use std::ptr::{from_mut, from_ref};
 
+use windows::core::{BOOL, s};
 use windows::Win32::Foundation::{COLORREF, HINSTANCE, HWND, LPARAM, LRESULT, RECT, WPARAM};
 use windows::Win32::Graphics::Gdi::{ANTIALIASED_QUALITY, BeginPaint, CLIP_DEFAULT_PRECIS, CreateFontIndirectA,
   CreateSolidBrush, DEFAULT_PITCH, DT_CENTER, DT_SINGLELINE, DT_VCENTER, DrawTextA, EndPaint, FF_MODERN, FW_NORMAL,
@@ -9,7 +10,6 @@ use windows::Win32::UI::WindowsAndMessaging::{
   CS_HREDRAW, CS_VREDRAW, CreateWindowExA, DefWindowProcA, DispatchMessageA, GetClientRect,
   GetMessageA, IDC_ARROW, IDI_APPLICATION, LoadCursorW, LoadIconW, PostQuitMessage, RegisterClassExA, SW_SHOWDEFAULT,
   ShowWindow, TranslateMessage, WM_DESTROY, WM_PAINT, WNDCLASSEXA, WS_EX_OVERLAPPEDWINDOW, WS_OVERLAPPEDWINDOW};
-use windows::core::{BOOL, s};
 
 #[allow(non_snake_case)]
 fn main() {

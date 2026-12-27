@@ -11,7 +11,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
   GetMessageA, IDC_ARROW, IDI_APPLICATION, LoadCursorW, LoadIconW, PostQuitMessage, RegisterClassExA, SW_SHOWDEFAULT,
   ShowWindow, TranslateMessage, WM_DESTROY, WM_PAINT, WNDCLASSEXA, WS_EX_OVERLAPPEDWINDOW, WS_OVERLAPPEDWINDOW};
 
-#[allow(non_snake_case)]
+#[allow(non_snake_case, unused_must_use)]
 fn main() {
   let szClassName = s!("HelloRust");
   let szWindowName = s!("Hello Rust");
@@ -57,10 +57,10 @@ fn main() {
 
     let hWindow = hWindowResult.unwrap();
 
-    _ = ShowWindow(hWindow, SW_SHOWDEFAULT);
-    _ = UpdateWindow(hWindow);
+    ShowWindow(hWindow, SW_SHOWDEFAULT);
+    UpdateWindow(hWindow);
 
-    _ = SetProcessDpiAwareness(PROCESS_PER_MONITOR_DPI_AWARE);
+    SetProcessDpiAwareness(PROCESS_PER_MONITOR_DPI_AWARE);
 
     let mut msg = std::mem::zeroed();
 
@@ -74,7 +74,7 @@ fn main() {
 }
 
 // it needs to be indicated as extern "system" according to the sample
-#[allow(non_snake_case)]
+#[allow(non_snake_case, unused_must_use)]
 extern "system" fn win_proc(hwnd: HWND, msg: u32, wParam: WPARAM, lParam: LPARAM) -> LRESULT {
   unsafe {
     let hdc;
@@ -107,12 +107,12 @@ extern "system" fn win_proc(hwnd: HWND, msg: u32, wParam: WPARAM, lParam: LPARAM
         // deceptive going on here, the way this function returns an error
         // it returns invalid window handle when in fact it's not (it's the rect variable)
         // almost the exact problem as from the msg variable
-        let _ = GetClientRect(hwnd, from_mut(&mut rect));
+        GetClientRect(hwnd, from_mut(&mut rect));
         SelectObject(hdc, font.into());
 
         let mut text = String::from("Hello, Windows!");
         DrawTextA(hdc, text.as_bytes_mut(), from_mut(&mut rect), DT_SINGLELINE | DT_CENTER | DT_VCENTER);
-        let _ = EndPaint(hwnd, from_mut(&mut paintstruct));
+        EndPaint(hwnd, from_mut(&mut paintstruct));
 
         LRESULT(0)
       },

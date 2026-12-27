@@ -67,7 +67,7 @@ fn main() {
     // letting msg inferred as mutable pointer would've work, but that's a problem for Windows (invalid pointer read from GetMessageA)
     // according to the sample, msg must be zeroed and mutable, and it may only pass to the GetMessageA as mutable reference
     while GetMessageA(&mut msg, None, 0, 0) != BOOL(0) {
-      let _ = TranslateMessage(from_ref(&msg));
+      TranslateMessage(from_ref(&msg));
       DispatchMessageA(from_ref(&msg));
     }
   }

@@ -34,7 +34,7 @@ fn main() {
       hbrBackground: CreateSolidBrush(COLORREF(0x00FFFFFF))
     };
 
-    RegisterClassExA(std::ptr::from_ref(&wndClass));
+    RegisterClassExA(from_ref(&wndClass));
 
     let hWindowResult = CreateWindowExA(
       WS_EX_OVERLAPPEDWINDOW,
